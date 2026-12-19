@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Oswald',Arial,sans-serif
 .hero>*{position:relative}
 .lines{position:absolute;left:5%;right:5%;top:56px;border-top:1px solid #333;border-bottom:1px solid #333;display:flex;justify-content:space-between;padding:8px 14px;opacity:.75;gap:10px}
 .lines span{font-size:clamp(10px,1.3vw,18px);letter-spacing:.25em;text-transform:uppercase}
-.hero h1{font-size:clamp(80px,19vw,280px);line-height:.95;transform:rotate(-4deg);margin:10px 0}
+.hero h1{font-size:clamp(90px,19vw,280px);line-height:.95;transform:rotate(-4deg);margin:10px 0}
 .ghost{position:relative;display:inline-block}
 .ghost::before{content:attr(data-t);position:absolute;left:-.1em;top:-.09em;opacity:.18;filter:blur(7px);transform:none}
 .sub{font-size:clamp(16px,3vw,38px);letter-spacing:.3em;text-transform:uppercase;margin-top:6px}
@@ -52,7 +52,7 @@ h2{font-size:clamp(38px,6vw,76px);line-height:1;transform:rotate(-3deg);margin-b
 .donate .btn{font-size:clamp(28px,5vw,60px);padding:20px 44px;line-height:1.05}
 .socials{display:flex;gap:18px;flex-wrap:wrap}
 footer{background:var(--ink);color:#bdbdb8;text-align:center;padding:24px 20px;font-size:14px;letter-spacing:.3em;text-transform:uppercase}
-@media(max-width:640px){.card{padding:36px 26px}.lines span:nth-child(2){display:none}.btn{padding:14px 26px}}
+@media(max-width:640px){.hero{min-height:56vh}.hero h1{font-size:25vw}.card{padding:36px 26px}.lines span:nth-child(2){display:none}.btn{padding:14px 26px}}
 </style>
 </head>
 <body>
