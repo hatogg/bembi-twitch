@@ -67,6 +67,7 @@ body{background:#dddcd8;min-height:100vh}
 .list .btn.main{background:none}
 .list .torn.dark .brush{color:#f2f1ec}
 .list .torn.dark{color:#f2f1ec}
+#war{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .foot{margin-top:34px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
 
 </style>
@@ -78,6 +79,7 @@ body{background:#dddcd8;min-height:100vh}
 </defs></svg>
 <div class="noise"></div>
 <main class="page">
+<canvas id="war" aria-hidden="true"></canvas>
 <div class="tag">Call of Duty: Warzone</div>
 <h1 class="brush">BAMBI</h1>
 <div class="when">Стріми щодня після 19:00</div>
@@ -91,5 +93,87 @@ body{background:#dddcd8;min-height:100vh}
 </div>
 <div class="foot">BAMBI · Warzone streamer</div>
 </main>
+<script>
+// Піксельні бійці: чорно-біла бекграунд-анімація
+(function(){
+var cv=document.getElementById("war");if(!cv)return;
+var cx=cv.getContext("2d"),host=cv.parentNode,INK="#151515",W=0,H=0,dpr=1;
+var HEAD=["....XXXX......","...XXXXXX.....","...XXXXXX.....","....XXXX......","...XXXXXX....."];
+var TORSO=["..XXXXXX......","...XXXXX......"];
+var GUNRUN="..XXXXXXXXX...",GUNSHOOT="..XXXXXXXXXXXX";
+var LEGS=[["...XXX.XXX....","..XXX...XX....",".XXX.....XX...",".XX......XXX.."],
+["....XXXXX.....","....XXXXX.....","....XX.XX.....","...XX...XX...."],
+["...XXX.XXX....","...XX...XXX...","..XX.....XXX..","..XXX.....XX.."],
+["....XXXXX.....","....XXXXX.....","....XX.XX.....","...XX...XX...."]];
+var STAND=["...XXX.XXX....","...XXX.XXX....","...XXX.XXX....","..XXXX.XXXX..."];
+var LANES=[.42,.58,.74,.9],SC=[3,4,5,6];
+var men=[],bul=[],deb=[],last=0,reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rows(m){var g=m.st==="shoot"?GUNSHOOT:GUNRUN;var legs=m.st==="shoot"?STAND:LEGS[m.fr];return HEAD.concat([g],TORSO,legs);}
+function size(){dpr=window.devicePixelRatio||1;W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingEnabled=false;}
+function spawn(first){
+  var l=Math.floor(Math.random()*4),d=Math.random()<.5?1:-1;
+  var x=first?Math.random()*W:(d>0?-70:W+70);
+  men.push({x:x,l:l,s:SC[l],d:d,v:(70+Math.random()*70)*SC[l]/4,st:"run",fr:0,ft:0,t:1+Math.random()*2,shots:0,sh:0});
+}
+function fire(m){
+  var w=14*m.s;
+  bul.push({x:m.x+(m.d>0?w:0),y:H*LANES[m.l]-12*m.s+5*m.s+m.s,l:m.l,d:m.d,s:m.s,from:m});
+  m.flash=.07;
+}
+function kill(m){
+  var r=rows(m),s=m.s,fy=H*LANES[m.l]-r.length*s;
+  for(var j=0;j<r.length;j++)for(var i=0;i<14;i++)if(r[j][i]==="X"&&Math.random()<.4){
+    var px=m.d>0?i:13-i;
+    deb.push({x:m.x+px*s,y:fy+j*s,vx:(Math.random()-.5)*220,vy:-60-Math.random()*200,s:s,life:.9});}
+  m.dead=true;
+}
+function update(dt){
+  var want=Math.max(5,Math.min(12,Math.round(W/150)));
+  while(men.length<want)spawn(men.length<want-2&&men.length<6);
+  men.forEach(function(m){
+    if(m.flash>0)m.flash-=dt;
+    if(m.st==="run"){
+      m.x+=m.d*m.v*dt;m.ft+=dt;if(m.ft>.12){m.ft=0;m.fr=(m.fr+1)%4;}
+      m.t-=dt;
+      if(m.t<=0){m.st="shoot";m.shots=3+Math.floor(Math.random()*3);m.sh=.25;}
+    }else{
+      m.sh-=dt;
+      if(m.sh<=0){if(m.shots>0){fire(m);m.shots--;m.sh=.16;}else{m.st="run";m.t=1+Math.random()*2.5;}}
+    }
+    if(m.x<-90||m.x>W+90)m.dead=m.dead||(m.x<-90&&m.d<0)||(m.x>W+90&&m.d>0);
+  });
+  bul.forEach(function(b){
+    b.x+=b.d*720*dt;
+    if(b.x<-20||b.x>W+20){b.dead=true;return;}
+    men.forEach(function(m){
+      if(m.dead||m===b.from||m.l!==b.l)return;
+      var w=14*m.s;if(b.x>m.x&&b.x<m.x+w){b.dead=true;kill(m);}
+    });
+  });
+  deb.forEach(function(p){p.life-=dt;p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;});
+  men=men.filter(function(m){return!m.dead;});
+  bul=bul.filter(function(b){return!b.dead;});
+  deb=deb.filter(function(p){return p.life>0;});
+}
+function draw(){
+  cx.clearRect(0,0,W,H);cx.fillStyle=INK;
+  men.slice().sort(function(a,b){return a.l-b.l;}).forEach(function(m){
+    var r=rows(m),s=m.s,fy=Math.round(H*LANES[m.l]-r.length*s);
+    for(var j=0;j<r.length;j++)for(var i=0;i<14;i++)if(r[j][i]==="X"){
+      var px=m.d>0?i:13-i;cx.fillRect(Math.round(m.x+px*s),fy+j*s,s,s);}
+    if(m.flash>0){var gx=m.d>0?14:-2,gy=fy+5*s;
+      cx.fillRect(Math.round(m.x+gx*s),gy-s,s*2,s*3);cx.fillRect(Math.round(m.x+(m.d>0?16:-4)*s),gy,s*2,s);
+      cx.fillStyle="#fff";cx.fillRect(Math.round(m.x+(m.d>0?14:-1)*s),gy,s,s);cx.fillStyle=INK;}
+  });
+  bul.forEach(function(b){cx.fillRect(Math.round(b.x),Math.round(b.y),b.s*4,b.s);});
+  deb.forEach(function(p){cx.globalAlpha=Math.max(0,p.life/.9);cx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);});
+  cx.globalAlpha=1;
+}
+function loop(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(loop);}
+size();window.addEventListener("resize",size);
+if(window.ResizeObserver)new ResizeObserver(size).observe(host);
+if(reduce){update(0);draw();}else requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
