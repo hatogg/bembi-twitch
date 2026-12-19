@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BAMBI — усі посилання</title>
-<meta name="description" content="BAMBI — Warzone стрімер. Twitch, донат, Discord, Telegram.">
+<title>BAMBI — Warzone стрімер</title>
+<meta name="description" content="BAMBI — стріми Call of Duty: Warzone щодня після 19:00. Донати, розклад та правила чату.">
 <meta property="og:title" content="BAMBI — Warzone стрімер">
 <meta property="og:description" content="Стріми Call of Duty: Warzone після 19:00.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,22 +53,6 @@ h2{font-size:clamp(38px,6vw,76px);line-height:1;transform:rotate(-3deg);margin-b
 .socials{display:flex;gap:18px;flex-wrap:wrap}
 footer{background:var(--ink);color:#bdbdb8;text-align:center;padding:24px 20px;font-size:14px;letter-spacing:.3em;text-transform:uppercase}
 @media(max-width:640px){.hero{min-height:56vh}.hero h1{font-size:25vw}.card{padding:36px 26px}.lines span:nth-child(2){display:none}.btn{padding:14px 26px}}
-
-body{background:#dddcd8;min-height:100vh}
-.page{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:56px 20px 40px;overflow:hidden}
-.page::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.55),rgba(0,0,0,.14))}
-.page>*{position:relative}
-.page h1{font-size:clamp(90px,24vw,170px);line-height:.95;transform:rotate(-4deg);margin:6px 0 4px}
-.tag{font-size:clamp(14px,3.4vw,18px);letter-spacing:.3em;text-transform:uppercase;text-align:center}
-.when{font-size:clamp(14px,3.4vw,18px);letter-spacing:.3em;text-transform:uppercase;margin:10px 0 28px;text-align:center}
-.list{width:100%;max-width:480px;display:flex;flex-direction:column;gap:16px}
-.list .btn{display:block;text-align:center;padding:18px 20px;font-size:clamp(22px,6vw,30px)}
-.list .btn small{display:block;font-family:'Oswald',Arial,sans-serif;font-style:normal;font-size:12px;letter-spacing:.3em;opacity:.65;margin-top:2px;filter:none}
-.list .btn.main{background:none}
-.list .torn.dark .brush{color:#f2f1ec}
-.list .torn.dark{color:#f2f1ec}
-.foot{margin-top:34px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
-
 </style>
 </head>
 <body>
@@ -77,19 +61,95 @@ body{background:#dddcd8;min-height:100vh}
 <filter id="rough" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.5" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="12"/></filter>
 </defs></svg>
 <div class="noise"></div>
-<main class="page">
-<div class="tag">Call of Duty: Warzone</div>
-<h1 class="brush">BAMBI</h1>
-<div class="when">Стріми щодня після 19:00</div>
-<div class="list">
-<a class="btn torn " href="https://www.twitch.tv/notyourbambitv" target="_blank" rel="noopener"><i></i><span class="brush">Twitch</span><small>Дивитись ефір</small></a>
-<a class="btn torn alt" href="https://donatello.to/BEMBI?g=pidtrimay-strimera-kopiykoyu" target="_blank" rel="noopener"><i></i><span class="brush">Донат</span><small>Підтримати стрімера</small></a>
-<a class="btn torn " href="https://discord.com/invite/9UsRUYKQcY" target="_blank" rel="noopener"><i></i><span class="brush">Discord</span></a>
-<a class="btn torn alt" href="https://t.me/+GnyWGeS0ai9lNTdi" target="_blank" rel="noopener"><i></i><span class="brush">Telegram</span></a>
-<a class="btn torn dark" href="https://optimax.x44to.xyz" target="_blank" rel="noopener"><i></i><span class="brush">OptimaX</span><small>Безкоштовний оптимізатор Windows</small></a>
-<a class="btn torn alt" href="/" target="_blank" rel="noopener"><i></i><span class="brush">Сайт</span><small>bambich.fun</small></a>
-</div>
-<div class="foot">BAMBI · Warzone streamer</div>
-</main>
+
+<header class="hero" id="top">
+  <div class="lines"><span>Стеж за ефіром</span><span>BAMBI</span><span>Warzone · після 19:00</span></div>
+  <svg class="blot" style="right:-60px;top:-78px;width:50vw;max-width:700px" viewBox="0 0 760 130" aria-hidden="true"><path d="M0 20L60 6L140 14L230 3L330 12L430 2L530 10L640 0L760 8V110L650 124L540 112L420 126L300 114L190 128L90 116L0 126Z" fill="#151515" filter="url(#rough)"/></svg>
+  <svg class="blot" style="left:-80px;bottom:-70px;width:50vw;max-width:700px" viewBox="0 0 900 150" aria-hidden="true"><path d="M0 24L90 8L200 20L320 4L450 16L580 2L700 14L820 6L900 18V126L800 142L680 128L560 144L430 130L300 146L170 132L60 144L0 130Z" fill="#151515" filter="url(#rough)"/></svg>
+  <div class="small" style="font-weight:700;margin-top:30px">Call of Duty: Warzone · стрімер</div>
+  <h1 class="brush"><span class="ghost" data-t="BAMBI">BAMBI</span></h1>
+  <div class="sub">Стріми щодня після 19:00</div>
+  <div class="cta">
+    <a class="btn torn brush" id="watch" href="https://www.twitch.tv/notyourbambitv" target="_blank" rel="noopener" style="font-size:clamp(22px,3vw,34px)"><i></i>Дивитись</a>
+    <a class="btn torn alt brush" href="https://donatello.to/BEMBI?g=pidtrimay-strimera-kopiykoyu" target="_blank" rel="noopener"><i></i>Донат</a>
+  </div>
+</header>
+
+<section id="about" style="background:var(--bg)">
+  <div class="wrap">
+    <h2 class="brush">Про мене</h2>
+    <div class="torn card"><i></i>
+      <h3>Хто за кадром</h3>
+      <p>Я BAMBI. Щовечора після 19:00 тисну Warzone: катки, гулаг, фейли й чисті виноси. Без води, зате з нормальним чатом. Заходь, лишайся і знаходь собі скваду.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" style="background:#b3b2ad">
+  <div class="wrap">
+    <h2 class="brush">Розклад</h2>
+    <div class="grid">
+      <div class="torn item"><i></i><b>Щодня</b><p>Після 19:00 за київським часом. Тривалість залежить від того, як підуть катки.</p></div>
+      <div class="torn alt item"><i></i><b>Warzone</b><p>Ранкед, звичайні катки та челенджі разом з чатом.</p></div>
+      <div class="torn item dark"><i></i><b>Чат</b><p>Приходь, пиши, шукай напарників. Усі свої.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" style="background:var(--bg)">
+  <div class="wrap">
+    <h2 class="brush">Правила</h2>
+    <div class="torn dark card"><i></i>
+      <ol class="rules">
+        <li>Поважай стрімера і чат.</li>
+        <li>Без спаму, реклами та образ.</li>
+        <li>Без спойлерів і підказок у чаті, поки про них не просять.</li>
+        <li>Модератор завжди правий, сперечатися в особисті.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="donate" id="donate">
+  <div class="wrap">
+    <h2 class="brush">Донат</h2>
+    <p class="small" style="margin-bottom:22px">Підтримати стрімера копійкою</p>
+    <a class="btn torn brush" href="https://donatello.to/BEMBI?g=pidtrimay-strimera-kopiykoyu" target="_blank" rel="noopener"><i></i>Підтримати</a>
+  </div>
+</section>
+
+<section id="optimax" style="background:#b3b2ad">
+  <div class="wrap">
+    <h2 class="brush">До речі</h2>
+    <div class="torn dark card"><i></i>
+      <h3>OptimaX</h3>
+      <p>Безкоштовний оптимізатор Windows для ігор: більше FPS і менше лагів.</p>
+      <a class="btn torn alt brush" style="margin-top:18px" href="https://optimax.x44to.xyz" target="_blank" rel="noopener"><i></i>Завантажити</a>
+    </div>
+  </div>
+</section>
+
+<section id="links" style="background:var(--bg)">
+  <div class="wrap">
+    <h2 class="brush">Соцмережі</h2>
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+<footer>BAMBI · Warzone streamer · після 19:00</footer>
+
+<script>
+// Заповни посилання, і кнопки з'являться на сайті
+var LINKS={twitch:"https://www.twitch.tv/notyourbambitv",discord:"https://discord.com/invite/9UsRUYKQcY",telegram:"https://t.me/+GnyWGeS0ai9lNTdi",tiktok:"",youtube:""};
+var NAMES={twitch:"Twitch",discord:"Discord",telegram:"Telegram",tiktok:"TikTok",youtube:"YouTube"};
+var box=document.getElementById("socials"),any=false;
+Object.keys(LINKS).forEach(function(k,i){
+  if(!LINKS[k])return;any=true;
+  var a=document.createElement("a");a.href=LINKS[k];a.target="_blank";a.rel="noopener";
+  a.className="btn torn brush"+(i%2?" alt":"");a.innerHTML="<i></i>"+NAMES[k];box.appendChild(a);
+});
+if(!any)box.innerHTML='<div class="torn card"><i></i><p>Посилання на Twitch і соцмережі скоро з\'являться тут.</p></div>';
+if(LINKS.twitch)document.getElementById("watch").href=LINKS.twitch;
+</script>
 </body>
 </html>
